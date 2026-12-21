@@ -1,6 +1,6 @@
 ---
 number: 'XXXXX'
-title: Title of SIP
+title: Title of DNP
 authors: 
   - First Author's Name (author1@example.org)
   - Second Author's name (author2@example.org)
@@ -15,7 +15,7 @@ extends: null
 
 ## Abstract
 
-Provide a concise technical summary of the proposal in 2-3 sentences. This should be understandable to someone familiar with the Story Protocol ecosystem but not necessarily the specific problem domain.
+Provide a concise technical summary of the proposal in 2-3 sentences. This should be understandable to someone familiar with the Data Network ecosystem but not necessarily the specific problem domain.
 
 ## Summary
 
@@ -170,7 +170,7 @@ If this changes existing functionality, provide:
 ### Discussion Summary
 
 Document community feedback and discussions:
-- Links to [forum discussions](https://forum.story.foundation/), Discord conversations
+- Links to [forum discussions](https://forum.datafdn.org/), Discord conversations
 - Summary of key feedback themes
 - How feedback was incorporated into the design
 
@@ -191,7 +191,7 @@ Document community feedback and discussions:
 
 ### Process Dependencies
 
-- What other SIPs must be implemented first?
+- What other DNPs must be implemented first?
 - Are there coordination requirements with other teams?
 - What approvals or reviews are needed?
 

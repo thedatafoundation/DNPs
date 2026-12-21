@@ -91,13 +91,13 @@ attackers.
 
 - **Delegator minimum = 1 IP (instead of 32 IP):** Suggested in the forum as
   the most inclusive option and closer to typical Cosmos delegator UX.
-  Rejected for this SIP due to accelerated state-growth and the 32 IP minimum
+  Rejected for this DNP due to accelerated state-growth and the 32 IP minimum
   also needs devnet benchmarking to determine a safe floor before going that
   low.
 - **Remove the minimum "top-up / additional stake" amount (allow immediate
   restaking of rewards):** Proposed to enable continuous compounding for
   delegators and validators and improve validator economics. Not included in
-  this SIP because it is a separate parameter/design change and could increase
+  this DNP because it is a separate parameter/design change and could increase
   operation frequency (which is effectively a spammy behavior); we focus here
   on the base minimums and fee/thresholds (see original post at
   <https://forum.story.foundation/t/proposal-discussion-reduce-the-1024-ip-staking-minimum/37190>)
@@ -105,7 +105,7 @@ attackers.
   a way to let small delegators claim accumulated rewards below the
   auto-distribution threshold via a manual transaction. Rejected due to spam
   concerns — adding fees for manual claims would be impractical given the
-  small amounts involved, yet feeless claiming could be exploited. This SIP
+  small amounts involved, yet feeless claiming could be exploited. This DNP
   addresses the same UX concern by reducing the auto-distribution threshold to
   1 IP. Note that delegators receive all remaining unclaimed rewards upon
   unstaking, so no rewards are forfeited (see post reply at
@@ -113,7 +113,7 @@ attackers.
 - **Guardrails instead of a higher minimum (rate limits / dust floor /
   batching):** Suggested as mitigations to support lower minimums while
   protecting performance (state growth, reward distribution throughput,
-  latency). Not adopted in this SIP to keep scope limited and because these
+  latency). Not adopted in this DNP to keep scope limited and because these
   require additional implementation/testing (see post reply at
   <https://forum.story.foundation/t/proposal-discussion-reduce-the-1024-ip-staking-minimum/37190/19>)
 

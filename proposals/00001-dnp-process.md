@@ -52,6 +52,13 @@ without altering meaning.
 - Performance improvements to the node software without impacting any other 
 nodes or users.
 
+### Naming
+
+Proposals were called Story Improvement Proposals (SIPs) up to SIP-00011.
+From DNP-00012 on, proposals MUST use "DNP" for the proposal and
+"Data Network" for the network. Earlier proposals keep their original
+wording as a historical record. The linter enforces this rule.
+
 ### DNP Types
 
 Data Network Proposals (DNPs) fall into these categories:
@@ -139,8 +146,8 @@ flowchart LR
 
 #### Idea
 
-Every DNP begins as an idea shared with the community through [the Story 
-'s community forum](https://forum.story.foundation/). Please don't 
+Every DNP begins as an idea shared with the community through [the Data
+Foundation's community forum](https://forum.datafdn.org/). Please don't 
 create any pull request at this stage. 
 After thorough discussion and gathering support, it can be converted 
 into a DNP pull request in draft. Before this conversion, each idea requires 

@@ -13,7 +13,7 @@ extends:
 
 ## Summary
 
-This SIP formalizes support on the Story chain for EIP-7702 authorization 
+This DNP formalizes support on the Story chain for EIP-7702 authorization 
 signatures produced via `personal_sign`.
 
 The change expands wallet compatibility for EIP-7702 type `0x04` transactions 
@@ -32,7 +32,7 @@ not support `eth_sign`, but do support `personal_sign`. Without accepting
 `personal_sign`-based authorizations, these wallets cannot participate in 
 EIP-7702 flows on Story.
 
-This SIP ensures that EIP-7702 remains usable with real-world wallet 
+This DNP ensures that EIP-7702 remains usable with real-world wallet 
 infrastructure.
 
 ## Proposal

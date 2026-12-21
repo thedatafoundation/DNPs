@@ -165,7 +165,7 @@ way, with minimal disruption and no loss of delegated funds.
 
 ### Rollout plan
 
-1. SIP accepted and upgrade release date announced.
+1. DNP accepted and upgrade release date announced.
 2. Validators expected to exit the active set are identified and
    notified per the transition plan.
 3. Notice periods begin (3 weeks for locked, 1 week for

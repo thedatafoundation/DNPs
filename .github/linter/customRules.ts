@@ -269,3 +269,38 @@ export const metadataStatusIsValid = {
     }
   },
 }
+
+const firstDataNetworkProposal = 12
+
+const legacyNames = [
+  /\bSIPs?\b/,
+  /\bStory Improvement Proposals?\b/i,
+  /\bStory (Network|chain|L1|mainnet|testnet)\b/i,
+]
+
+export const dataNetworkNaming = {
+  names: ["data-network-naming"],
+  description: `Proposals from DNP-${String(firstDataNetworkProposal).padStart(5, "0")} on must use "DNP" and "Data Network"`,
+  tags: ["naming"],
+  function: function rule(params: RuleParams, onError: RuleOnError) {
+    const string = params.frontMatterLines
+      .join("\n")
+      .trim()
+      .replace(/^-*$/gm, "")
+
+    const frontMatter: any = yaml.load(string)
+    if (!frontMatter) return
+
+    const number = Number(frontMatter.number)
+    if (isNaN(number) || number < firstDataNetworkProposal) return
+
+    params.lines.forEach((line, index) => {
+      const match = legacyNames.map((name) => line.match(name)).find(Boolean)
+      if (!match) return
+      onError({
+        lineNumber: index + 1,
+        detail: `Replace legacy name "${match[0]}": use "DNP" for proposals and "Data Network" for the network`,
+      })
+    })
+  },
+}

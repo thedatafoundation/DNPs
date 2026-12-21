@@ -18,6 +18,9 @@ previous DNP)
 Provide a brief summary of this proposal and why it's needed. Keep it 
 concise—details should be provided in the below sections.
 
+Use "DNP" for proposals and "Data Network" for the network. Do not use
+"SIP" or "Story Network" (see DNP-00001, Naming).
+
 Please include links to relevant community discussion threads.
 
 ## Motivation

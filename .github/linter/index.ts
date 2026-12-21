@@ -7,6 +7,7 @@ import {
   metadataAuthorsIsValid,
   metadataTypeIsValid,
   metadataStatusIsValid,
+  dataNetworkNaming,
 } from "./customRules"
 import fs from "fs"
 import path from "path"
@@ -124,6 +125,7 @@ async function main() {
       metadataAuthorsIsValid,
       metadataTypeIsValid,
       metadataStatusIsValid,
+      dataNetworkNaming,
     ],
   })
   console.log(linted)

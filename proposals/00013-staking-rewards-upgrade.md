@@ -119,7 +119,7 @@ issuance unchanged.
 
 From the published activation block, staking issuance increases temporarily,
 subject to a fixed additional budget of 373,189,174 DATA. The higher rate
-replaces the existing rate and is not added to it. Issuance returns to the
+is the existing base rate plus the extra issuance. Issuance returns to the
 existing base rate of 1.16552511 DATA per block when the additional budget is
 exhausted, and in all cases by 00:00 UTC on 1 January 2028.
 
@@ -146,10 +146,10 @@ appendix.
 
 Replace linear staking weight with w = S³, where S is an address's total staked
 balance across all validators and both token types (locked and unlocked),
-measured in whole DATA. Each position weighs p × S², where p is the position's
-balance, so the positions of one address always sum to S³. All rewards
-multipliers are 1.000 for every staking period and for both locked and unlocked
-validators. The staking periods and their lock durations stay.
+measured in DATA to 18 decimal places. Each position weighs p × S², where p is
+the position's balance, so the positions of one address always sum to S³. All
+rewards multipliers are 1.000 for every staking period and for both locked and
+unlocked validators. The staking periods and their lock durations stay.
 
 Rewards go to active validators in proportion to the total weight of the
 positions they hold. Each position receives its share of its validator's

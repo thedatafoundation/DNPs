@@ -240,3 +240,120 @@ allocate rewards. Greater rewards do not establish commercial demand or
 guarantee that data revenue will replace incentives. The automatic transition
 limits the duration of additional minting, not the permanence of dilution or the
 market impact of tokens already issued.
+
+## Technical Appendix
+
+Amounts on chain are in gwei (10^9 gwei = 1 DATA). Integer divisions round
+down unless this appendix says otherwise. Times are block times in Unix
+seconds.
+
+### A. Extra Issuance Schedule
+
+Symbols:
+
+- `C` = 373,189,174 DATA, the cap on extra issuance.
+- `T0` = block time of the activation block.
+- `T1` = 2028-01-01 00:00:00 UTC (Unix 1830297600).
+- `D` = `T1 - T0`, the schedule length in seconds.
+- `t` = block time of the current block.
+- `t_last` = block time of the last block that the schedule recorded.
+- `M` = extra issuance already minted.
+- `B` = base issuance per block, 1.16552511 DATA. This proposal does not
+  change it.
+
+Formulas:
+
+```text
+release rate        r    = C / D
+release limit       R(t) = 0                  if t <= T0
+                         = C * (t - T0) / D   if T0 < t < T1
+                         = C                  if t >= T1
+per-block ceiling   c    = ceil(3 * C / D)
+
+extra in a block    E(t) = min( r * (t - t_last), c, R(t) - M, C - M )
+                    E(t) = 0  if t < T0, t >= T1 or M >= C
+
+minted in a block        = B + E(t)
+```
+
+The activation block stores `T0`, `T1`, `C` and `c` in the mint module.
+Each block adds `E(t)` to `M`.
+
+Effects of these formulas:
+
+- A block mints at most 3 seconds of release (`c`). A long block or a
+  halt does not mint the time that was lost, and that time is never minted
+  later.
+- The release limit `R(t)` grows linearly. `M` can reach `C` only at `T1`.
+  If blocks are slow or the network halts, part of `C` is never minted.
+- No extra issuance occurs before `T0` or from `T1` on.
+- If the stored schedule is missing, the block mints only `B`.
+- Only a network upgrade can change the schedule. An upgrade can lower `C`
+  or `c`, or set `c` to zero to pause extra issuance. `M` and `t_last` stay.
+
+Estimated values for activation at 2027-01-04 13:44 UTC (block 26488000).
+The activation block calculates the exact values from its block time.
+
+- `D` = 31,227,360 seconds (361.43 days)
+- `r` = 11.9507 DATA per second
+- `c` = 35.852134859 DATA per block
+
+Estimated extra issuance per month, if no block is longer than 3 seconds
+and the network does not halt:
+
+| Month | Extra issuance (million DATA) |
+| --- | --- |
+| 2027-01 (from 4 Jan, 13:44 UTC) | 28.320 |
+| 2027-02 | 28.911 |
+| 2027-03 | 32.009 |
+| 2027-04 | 30.976 |
+| 2027-05 | 32.009 |
+| 2027-06 | 30.976 |
+| 2027-07 | 32.009 |
+| 2027-08 | 32.009 |
+| 2027-09 | 30.976 |
+| 2027-10 | 32.009 |
+| 2027-11 | 30.976 |
+| 2027-12 | 32.009 |
+| Total | 373.189 |
+
+Base issuance per month is `B` times the number of blocks in the month. It
+depends on the average block time.
+
+### B. Reward Weight
+
+Symbols:
+
+- `S` = total stake of an address, in DATA (gwei / 10^9). `S` adds every
+  delegation of the address on every validator, in the active set or not,
+  and of every token type (locked and unlocked). `S` is not rounded to
+  whole DATA. The chain keeps 18 decimal places.
+- `p` = stake of one period delegation, in DATA.
+- `m_token`, `m_period` = rewards multipliers. This proposal sets all of
+  them to 1.
+
+Formulas:
+
+```text
+weight of a period delegation   w   = p * S^2 * m_token * m_period
+weight of an address            sum of w over its delegations = S^3
+weight of a validator           W_v = sum of w over its delegations
+share of validator v            W_v / (sum of W over the validators
+                                       that signed the previous block)
+```
+
+Each block, the distribution module splits the block rewards among the
+validators that signed the previous block, by their share. The validator
+takes its commission. The rest goes to its delegations in proportion to
+`w / W_v`.
+
+Weight updates:
+
+- At the activation block, the upgrade recalculates `w` for every existing
+  period delegation.
+- A delegation, an unbond or a redelegation changes `S`. The chain then
+  queues a recalculation of all delegations of that address.
+- A slash queues a recalculation of all delegators of the slashed
+  validator.
+- The queue recalculates up to 256 delegations per block. A delegation
+  earns with its old weight until the queue reaches it.

@@ -1,7 +1,7 @@
 ---
 number: '00013'
 title: Staking Rewards Upgrade
-authors: PIP Labs
+authors: The Data Foundation
 sponsors: Ramarti (Raul Martinez)
 created: 2026-11-23
 type: Standard

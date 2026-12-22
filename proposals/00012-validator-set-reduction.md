@@ -1,8 +1,8 @@
 ---
 number: '00012'
 title: Validator Set Reduction for Maintenance Mode
-authors: TBD
-sponsors: TBD
+authors: The Data Foundation
+sponsors: Ramarti (Raul Martinez)
 created: 2026-12-09
 type: Standard
 status: Draft
@@ -187,9 +187,10 @@ replace this section before the PR leaves draft. -->
   then run v1.9.0 from the fork block. See "Upgrade Steps for Node
   Operators". Each keeps a larger share of the stake and of the
   rewards.
-- **Removed validators:** stop signing at the fork block and unbond
-  over 14 days. They can shut down their nodes after the fork. Their
-  delegators should be told before the fork.
+- **Removed validators:** stop signing from the second block after
+  the fork block and unbond over 14 days. They can shut down their
+  nodes after the fork. Their delegators should be told before the
+  fork.
 - **Non-staking holders:** no direct change.
 
 ## Prior Art
@@ -214,15 +215,3 @@ Stargaze is the closest case. It reduced its set as one step of a
 planned shutdown and migration, as a separate vote from the token and
 migration steps. DNP-00012 follows the same order: reduce the set
 first, then change issuance (DNP-00013), then shut down.
-
-References:
-
-- [Stargaze wind-down (pleb.is)](https://pleb.is/how-to-end-a-blockchain-what-stargaze-gets-right/)
-  · [Stargaze on Plebis](https://pleb.is/gov/community/stargaze)
-- [dYdX: Reduce Active Set to 21](https://dydx.forum/t/drc-reduce-active-set-to-21/5153)
-  · [dYdX: Reduce to 50](https://dydx.forum/t/drc-reduce-active-validator-set-to-50/3605)
-  · [dYdX: 60 → 30](https://dydx.forum/t/analysis-and-proposals-on-dydx-chain-and-dydx-tokenomics-reduce-the-active-set-from-60-to-30-validators/3138)
-- [Osmosis: Reduce Validator Set to 30](https://forum.osmosis.zone/t/reduce-validator-set-to-30/4146)
-- [Polkadot: cut to 320 (TokenPost)](https://www.tokenpost.com/news/technology/49054)
-- [Cosmos Hub: 180 → 100 draft](https://forum.cosmos.network/t/paused-draft-reduce-the-cosmos-hub-active-validator-set-from-180-to-100/17153)
-- [Regen: reduce to 21](https://forum.regen.network/t/rfc-proposal-draft-to-reduce-active-validator-set-to-21-validators/59)
